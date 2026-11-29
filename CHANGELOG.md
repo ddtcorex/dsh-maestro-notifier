@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6] - 2026-11-29
+
+### Changed
+
+- The client platform follows DSH 0.2.3-alpha.3: `react` and `react-dom` are `^19.3.1` and `@types/react` and `@types/react-dom` are `~19.3`. The settings bundle is unchanged: `react` stays external and resolves from the host's module table, which now ships React 19.3.
+- `tests/react-platform.spec.ts` pins the platform, so a downgrade fails the suite.
+
 ## [0.2.5] - 2026-11-26
 
 ### Added
