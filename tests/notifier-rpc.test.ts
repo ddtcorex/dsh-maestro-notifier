@@ -5,8 +5,7 @@ import { join } from 'node:path'
 import { createRpcHandler } from '../src/host/rpc.js'
 
 /**
- * The telegram settings endpoints moved here from review, which no longer
- * serves them. They travel on the channel notifier's own row already reserved.
+ * The telegram settings endpoints travel on the channel notifier's own row.
  *
  * `get` must return the RpcResult envelope, not a bare `{ok:true}`: a client
  * reads `res.value`, so a bare ok answers every field with undefined and the

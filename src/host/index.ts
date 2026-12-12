@@ -6,7 +6,7 @@ import { createTelegramProvider } from './providers/telegram.ts'
 import type { NotifyTarget } from './types.ts'
 
 export const name = 'maestro-notifier'
-/** Side effect: registers the `notifier` domain validator the store used to register itself. */
+/** Side effect: registers the `notifier` domain validator. */
 import './validators.js'
 
 declare module '@deepseek-ai/cordis' {
@@ -15,7 +15,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-/** Resolve the shared telegram target from the `notifier` domain only (legacy `notify` is no longer consulted). */
+/** Resolve the shared telegram target from the `notifier` domain only (the legacy `notify` domain is ignored). */
 export async function resolveTelegramTarget(
   getDomain: (domain: string) => Promise<unknown>,
 ): Promise<NotifyTarget | undefined> {
@@ -43,8 +43,7 @@ export function apply(ctx: Context): void {
   notifier.register(createTelegramProvider())
   ctx.provide('maestroNotifier', notifier)
 
-  // The telegram settings moved here from review. The row must carry
-  // `webServer`: rpc.handle registers its route inside an effect fiber that
+  // The row must carry `webServer`: rpc.handle registers its route inside an effect fiber that
   // carries only the ROW's inject, not the module's.
   ctx.effect(() =>
     (ctx as any).connection.rpc.handle(RPC_CHANNEL, createRpcHandler()),

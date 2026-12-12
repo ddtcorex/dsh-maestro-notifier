@@ -6,9 +6,8 @@ import { definedDomains, resetForTests, set } from '../src/host/vendor/store.js'
 import '../src/host/validators.js'
 
 /**
- * The store no longer registers this validator, so without a test here the
- * `notifier` domain would silently accept any shape after the cutover and no
- * suite would say so.
+ * The store does not register this validator, so without a test here the
+ * `notifier` domain would silently accept any shape and no suite would say so.
  *
  * EVERY case writes, so the store must be pointed at a scratch DSH_HOME before
  * the first write. `resolveDshHome` falls back to `~/.dsh` when the variable

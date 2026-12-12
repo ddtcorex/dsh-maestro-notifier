@@ -17,8 +17,7 @@ interface Cfg {
 /**
  * One setting, in the house pattern's two-column row: label and hint on the
  * left, control held right. `htmlFor`/`id` are what give the control its
- * accessible name — the previous markup rendered a bare `<label>` beside an
- * input with no `id`, so nothing was associated.
+ * accessible name.
  */
 function Field(props: { id: string; label: string; hint?: React.ReactNode; children?: React.ReactNode }) {
   return React.createElement(
