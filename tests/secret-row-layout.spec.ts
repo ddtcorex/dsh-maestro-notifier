@@ -5,7 +5,7 @@ import { describe, it } from 'vitest'
 /**
  * "Save token" must sit INLINE with the bot-token field.
  *
- * The markup was always `div[data-notifier-secret-group] > input + button`, so
+ * The markup is `div[data-notifier-secret-group] > input + button`, so
  * asserting the marker would pass on the stacked layout too. These assertions
  * read the declaration instead — the marker says nothing about layout.
  */
@@ -74,7 +74,7 @@ describe('the token field row', () => {
     const body = ruleBody(styles, '[data-notifier-secret-group] button')
     assert.match(body, /border:\s*1px solid var\(--dsw-alias-border-l2\)/)
     assert.match(body, /background:\s*var\(--dsw-alias-bg-layer-1\)/)
-    // Height is no longer chrome it "already had": it follows the field (44px), and
+    // Height follows the field (44px), and
     // styles-coverage.test.ts compares it to the field rule directly.
     assert.match(body, /min-height:\s*44px/)
   })

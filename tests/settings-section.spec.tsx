@@ -94,8 +94,8 @@ describe('NotifierSettings — house pattern', () => {
   it('gives every control an accessible name', async () => {
     render(<NotifierSettings rpcCall={rpc()} />)
 
-    // The labels carried no htmlFor and the inputs no id, so nothing was
-    // associated. getByLabelText is the assertion that fails when it regresses.
+    // Labels need htmlFor and inputs an id, or nothing is associated.
+    // getByLabelText is the assertion that fails when they are missing.
     await waitFor(() => {
       expect(screen.getByLabelText('Bot token')).toBeInTheDocument()
     })
@@ -113,7 +113,7 @@ describe('NotifierSettings — house pattern', () => {
     await waitFor(() => {
       expect(screen.getByText('Telegram rejected the token')).toBeInTheDocument()
     })
-    // Still announced, now in the header rather than as a block above the form.
+    // Still announced, in the header rather than as a block above the form.
     expect(container.querySelector('[data-notifier-status] [role="status"]')).toBeInTheDocument()
   })
 })

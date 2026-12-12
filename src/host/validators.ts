@@ -3,14 +3,9 @@ import { defineDomain, type DomainValidator } from './vendor/store.js'
 /**
  * The `notifier` domain, owned here rather than in the store.
  *
- * The store used to register this validator at import, which meant a plugin
- * that had no business knowing Telegram could still impose the shape of a
- * domain it does not own. Each owner now declares its own through
- * `defineDomain`, so an install without this package simply has no validator
- * for `notifier` and accepts any shape.
- *
- * Shape carried over from the validator this file replaces, so no accepted
- * write starts failing at the cutover.
+ * Each domain owner declares its own validator through `defineDomain`, so an
+ * install without this package has no validator for `notifier` and accepts any
+ * shape.
  */
 const notifierValidator: DomainValidator = {
   parse(value) {
