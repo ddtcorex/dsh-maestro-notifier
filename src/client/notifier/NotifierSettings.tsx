@@ -11,7 +11,6 @@ import { BrandBadge } from '../BrandMark.js'
 
 interface Cfg {
   telegram?: { botToken?: string; chatId?: string; hasBotToken?: boolean }
-  policy?: { reviewNotifications?: boolean }
 }
 
 /**
@@ -150,19 +149,6 @@ export function NotifierSettings(props: { rpcCall: RpcCall }) {
         'data-notifier-input': 'chatId',
         onChange: (e: any) => setChatId(e.target.value),
         onBlur: () => void save({ telegram: { chatId: chatId || String(telegram.chatId ?? '') } }),
-      }),
-    }),
-
-    Field({
-      id: 'notifier-review-notifications',
-      label: 'Review notifications',
-      children: React.createElement('input', {
-        id: 'notifier-review-notifications',
-        type: 'checkbox',
-        checked: cfg.policy?.reviewNotifications === true,
-        disabled: busy,
-        'data-notifier-toggle': 'reviewNotifications',
-        onChange: (e: any) => void save({ policy: { reviewNotifications: e.target.checked } }),
       }),
     }),
   )

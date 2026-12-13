@@ -34,7 +34,7 @@ describe('NotifierSettings', () => {
     // the harness works without yet depending on the row rework.
     expect(container.querySelector('[data-notifier-secret="botToken"]')).toBeInTheDocument()
     expect(container.querySelector('[data-notifier-input="chatId"]')).toBeInTheDocument()
-    expect(container.querySelector('[data-notifier-toggle="reviewNotifications"]')).toBeInTheDocument()
+    expect(container.querySelector('[data-notifier-toggle="reviewNotifications"]')).toBeNull()
   })
 
   it('reports the stored-token state without revealing the token', async () => {
@@ -47,21 +47,6 @@ describe('NotifierSettings', () => {
     const input = container.querySelector('[data-notifier-secret="botToken"]') as HTMLInputElement
     expect(input.type).toBe('password')
     expect(input.value).toBe('')
-  })
-
-  it('saves the same patch the toggle always did', async () => {
-    const call = rpc()
-    const { container } = render(<NotifierSettings rpcCall={call} />)
-
-    await waitFor(() => {
-      expect(container.querySelector('[data-notifier-toggle="reviewNotifications"]')).toBeInTheDocument()
-    })
-    const toggle = container.querySelector('[data-notifier-toggle="reviewNotifications"]') as HTMLInputElement
-    toggle.click()
-
-    await waitFor(() => {
-      expect(call).toHaveBeenCalledWith('saveConfig', { policy: { reviewNotifications: true } })
-    })
   })
 })
 
@@ -84,7 +69,7 @@ describe('NotifierSettings — house pattern', () => {
     // Every field, not just some: a half-migrated section reads worse than
     // either extreme.
     const rows = container.querySelectorAll('[data-notifier-row]')
-    expect(rows.length).toBeGreaterThanOrEqual(3)
+    expect(rows.length).toBe(2)
     for (const row of rows) {
       expect(row.querySelector('[data-notifier-row-text]')).toBeInTheDocument()
       expect(row.querySelector('[data-notifier-control]')).toBeInTheDocument()
@@ -100,7 +85,6 @@ describe('NotifierSettings — house pattern', () => {
       expect(screen.getByLabelText('Bot token')).toBeInTheDocument()
     })
     expect(screen.getByLabelText('Chat id')).toBeInTheDocument()
-    expect(screen.getByLabelText('Review notifications')).toBeInTheDocument()
   })
 
   it('keeps the notice in the status line without reflowing the rows', async () => {

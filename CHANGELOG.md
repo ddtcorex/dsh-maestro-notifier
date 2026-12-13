@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Removed
+
+- The review-notification toggle, its `policy.reviewNotifications` validation and the `policy` key on `saveConfig`. The GitLab review service it gated is retired and nothing read the value; a stale `policy` in the store still loads, and `saveConfig` now refuses `policy` as an unknown key.
+- The vendored settings store no longer maps the review service's flat keys (re-vendored from dsh-maestro-core).
+
 ## [0.2.6] - 2026-11-29
 
 ### Changed

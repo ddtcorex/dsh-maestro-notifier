@@ -42,9 +42,9 @@ describe('notifier domain validator', () => {
     ).resolves.toBeUndefined()
   })
 
-  it('accepts an absent value and a non-telegram policy', async () => {
+  it('accepts an absent value and still loads a stale review policy key', async () => {
     await expect(set('notifier', {})).resolves.toBeUndefined()
-    await expect(set('notifier', { policy: { reviewNotifications: true } })).resolves.toBeUndefined()
+    await expect(set('notifier', { policy: { reviewNotifications: 'yes' } })).resolves.toBeUndefined()
   })
 
   it('rejects a chatId that is not a string', async () => {
@@ -53,10 +53,6 @@ describe('notifier domain validator', () => {
 
   it('rejects a botToken that is not a string', async () => {
     await expect(set('notifier', { telegram: { botToken: 7 } })).rejects.toThrow(/botToken/)
-  })
-
-  it('rejects a non-boolean reviewNotifications', async () => {
-    await expect(set('notifier', { policy: { reviewNotifications: 'yes' } })).rejects.toThrow(/reviewNotifications/)
   })
 
   it('rejects a domain value that is not an object', async () => {
