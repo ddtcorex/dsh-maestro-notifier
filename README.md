@@ -25,14 +25,14 @@ client half (a Settings tab).
 
 ```ts
 const notifier = ctx.get('maestroNotifier')
-await notifier.send('telegram', undefined, { text: 'review finished' }) // target resolved from the store
+await notifier.send('telegram', undefined, { text: 'build finished' }) // target resolved from the store
 ```
 
 - **Settings RPC and tab**: the package owns the `notifier` settings domain (its own
   validator in `src/host/validators.ts`) and serves `getConfig` / `saveConfig` on
   `/dsh-maestro-notifier`. The bot token is write-only: the host answers `hasBotToken`,
   never the value. A Settings tab (`settings.section` id `maestro-notifier`, order 33)
-  edits the Telegram target and the review-notification toggle.
+  edits the Telegram target.
 
 ## Requirements
 

@@ -47,7 +47,7 @@ function maskSecrets(value: unknown): Record<string, unknown> {
  * `validators.ts` is the single authority on the inner types. Two owners of a
  * shape is how a key silently stops being validated.
  *
- * Only `telegram` and `policy` are accepted; any other top-level key belongs
+ * Only `telegram` is accepted; any other top-level key belongs
  * to another plugin and is rejected with a message that says so.
  */
 async function saveNotifierConfig(payload: unknown): Promise<RpcResult<unknown> | Failure> {
@@ -56,14 +56,12 @@ async function saveNotifierConfig(payload: unknown): Promise<RpcResult<unknown> 
   }
   const input = payload as Record<string, unknown>
   for (const key of Object.keys(input)) {
-    if (key !== 'telegram' && key !== 'policy') {
+    if (key !== 'telegram') {
       return fail(`Unknown settings key "${key}".`)
     }
   }
   const patch: Record<string, unknown> = {}
-  for (const key of ['telegram', 'policy'] as const) {
-    if (input[key] !== undefined) patch[key] = input[key]
-  }
+  if (input.telegram !== undefined) patch.telegram = input.telegram
   // Let the domain validator reject a bad inner type with its own message.
   await set('notifier', patch)
   return ok(maskSecrets(await get('notifier')))

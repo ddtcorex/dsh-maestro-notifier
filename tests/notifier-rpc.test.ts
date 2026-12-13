@@ -54,6 +54,14 @@ describe('notifier RPC envelope', () => {
     expect(String(res.error)).toMatch(/chatId/)
   })
 
+  it('refuses the retired review policy key', async () => {
+    deps()
+    const handler = createRpcHandler()
+    const res: any = await handler('saveConfig', { policy: { reviewNotifications: true } })
+    expect(res.ok).toBe(false)
+    expect(String(res.error)).toMatch(/Unknown settings key "policy"/)
+  })
+
   it('answers an unknown endpoint with an ok:false error', async () => {
     deps()
     const handler = createRpcHandler()

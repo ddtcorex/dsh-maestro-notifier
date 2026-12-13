@@ -27,16 +27,6 @@ const notifierValidator: DomainValidator = {
         return { ok: false, error: 'chatId must be a string' }
       }
     }
-    if (v.policy !== undefined) {
-      const policy = v.policy
-      if (typeof policy !== 'object' || policy === null || Array.isArray(policy)) {
-        return { ok: false, error: 'policy must be an object' }
-      }
-      const reviewNotifications = (policy as Record<string, unknown>).reviewNotifications
-      if (reviewNotifications !== undefined && typeof reviewNotifications !== 'boolean') {
-        return { ok: false, error: 'reviewNotifications must be a boolean' }
-      }
-    }
     return { ok: true }
   },
 }
