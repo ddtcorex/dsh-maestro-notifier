@@ -92,7 +92,7 @@ export function NotifierSettings(props: { rpcCall: RpcCall }) {
       React.createElement(
         'div',
         { 'data-notifier-heading': '' },
-        React.createElement('h2', { 'data-notifier-title': '' }, 'Notifications'),
+        React.createElement('h2', { 'data-notifier-title': '' }, 'Maestro Notifier'),
         React.createElement(
           'div',
           { 'data-notifier-status': '' },
