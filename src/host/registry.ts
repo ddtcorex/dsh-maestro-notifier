@@ -9,7 +9,7 @@ import type { DeliveryResult, NotifierProvider, NotifierService, NotifyMessage, 
 export interface NotifierServiceOptions {
   /**
    * Resolves a default target when the caller omits one (e.g. reading
-   * `notifier.telegram` from the shared settings store). A throwing or empty
+   * `notifier.telegram` from this package's own settings store). A throwing or empty
    * resolution degrades to `{ sent:false, reason:'not-configured' }`.
    */
   resolveTarget?: (providerId: string) => Promise<NotifyTarget | undefined> | NotifyTarget | undefined

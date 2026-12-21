@@ -1,5 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { get } from './vendor/store.js'
+import { get } from './store.js'
 import { createRpcHandler, RPC_CHANNEL } from './rpc.js'
 import { createNotifierService, type NotifierService } from './registry.ts'
 import { createTelegramProvider } from './providers/telegram.ts'
@@ -15,7 +15,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-/** Resolve the shared telegram target from the `notifier` domain only (the legacy `notify` domain is ignored). */
+/** Resolve the telegram target from this plugin's `notifier` domain only (the legacy `notify` domain is ignored). */
 export async function resolveTelegramTarget(
   getDomain: (domain: string) => Promise<unknown>,
 ): Promise<NotifyTarget | undefined> {

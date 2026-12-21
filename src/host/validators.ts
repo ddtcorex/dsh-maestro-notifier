@@ -1,4 +1,4 @@
-import { defineDomain, type DomainValidator } from './vendor/store.js'
+import { defineDomain, type DomainValidator } from './store.js'
 
 /**
  * The `notifier` domain, owned here rather than in the store.

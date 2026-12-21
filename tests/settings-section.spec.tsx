@@ -5,7 +5,7 @@
  *
  * This package had no DOM spec before, which is why a render-level break in a
  * sibling package shipped with every gate green — see
- * `dsh-maestro-core` `tests/config/settings-tab.spec.tsx`. The assertions here
+ * `dsh-maestro-supervisor` `tests/config/settings-tab.spec.tsx`. The assertions here
  * are deliberately about what mounts, not about class names.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'

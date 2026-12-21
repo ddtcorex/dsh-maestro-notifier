@@ -19,9 +19,12 @@ client half (a Settings tab).
   authors domain text. Consumers depend on it structurally (a local type augmentation), never at
   compile time.
 - **Default-target resolution**: when a caller omits the target, an optional `resolveTarget`
-  hook reads `domains.notifier.telegram.{botToken,chatId}` from the shared settings store
-  (`~/.dsh/dsh-maestro-config/settings.json`), through the store this package embeds at
-  `src/host/vendor/store.ts`. Explicit targets win; any resolver failure degrades to `{ sent: false, reason: 'not-configured' }`.
+  hook reads `domains.notifier.telegram.{botToken,chatId}` from this package's own settings
+  store (`~/.dsh/dsh-maestro-notifier/settings.json`, `src/host/store.ts`). On first load,
+  when that file is absent, the `notifier` domain is migrated from the retired shared
+  `~/.dsh/dsh-maestro-config/settings.json` (read-only; the old file is never written or
+  deleted; an existing new file always wins). Explicit targets win; any resolver failure
+  degrades to `{ sent: false, reason: 'not-configured' }`.
 
 ```ts
 const notifier = ctx.get('maestroNotifier')

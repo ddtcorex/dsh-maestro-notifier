@@ -2,7 +2,7 @@ import { describe, expect, it, beforeEach, afterEach } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { definedDomains, resetForTests, set } from '../src/host/vendor/store.js'
+import { definedDomains, resetForTests, set } from '../src/host/store.js'
 import '../src/host/validators.js'
 
 /**

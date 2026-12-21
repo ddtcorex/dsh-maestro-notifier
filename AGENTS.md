@@ -34,9 +34,9 @@ src/host/providers/telegram.ts # createTelegramProvider(): protect_content, no l
 src/host/index.ts            # Cordis row `maestro-notifier`; provides 'maestroNotifier', telegram pre-registered, serves the settings RPC
 src/host/rpc.ts              # /dsh-maestro-notifier getConfig / saveConfig (bot token never returned)
 src/host/validators.ts       # `notifier` domain validator (defineDomain)
-src/host/vendor/store.ts     # embedded settings store, generated from dsh-maestro-core (scripts/vendor-store.mjs), hash-sealed
+src/host/store.ts            # this package's own settings store (domain `notifier`), first-load migration from the retired shared file
 src/client/                  # Settings tab: settings.section id `maestro-notifier`, order 33
-tests/                       # vitest: registry, telegram, rpc, validators, vendored store drift, settings section DOM spec
+tests/                       # vitest: registry, telegram, rpc, validators, settings migration, independence, settings section DOM spec
 cordis.patch.yml             # bundle patch inserting the single row
 ```
 
@@ -44,10 +44,12 @@ cordis.patch.yml             # bundle patch inserting the single row
 
 Host plus client TypeScript package: `main` points at `./lib/index.js` and the
 client bundle is `./lib/client.js`, so run `pnpm build` before runtime use and
-never commit `lib/`. Settings are read and written through the embedded store
-(`src/host/vendor/store.ts`) in `~/.dsh/dsh-maestro-config/settings.json`, key
-`domains.notifier.telegram.{botToken,chatId}`. Do not hand-edit the vendored
-store; regenerate it from `dsh-maestro-core`.
+never commit `lib/`. Settings are read and written through the package's own
+store (`src/host/store.ts`) in `~/.dsh/dsh-maestro-notifier/settings.json`, key
+`domains.notifier.telegram.{botToken,chatId}`. On first load the `notifier`
+domain is migrated from the retired shared `~/.dsh/dsh-maestro-config/settings.json`
+(read-only, never written or deleted; an existing new file wins). The package
+depends on and imports no other `dsh-maestro-*` package (`tests/independence.spec.ts`).
 
 Cordis typing rule learned here: augment the `Context` from exactly **one**
 file (`src/host/index.ts`). A second `declare module '@deepseek-ai/cordis'` in a
