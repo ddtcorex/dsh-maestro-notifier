@@ -28,7 +28,7 @@ describe('NotifierSettings', () => {
     const { container } = render(<NotifierSettings rpcCall={rpc()} />)
 
     await waitFor(() => {
-      expect(screen.getByText('Notifications')).toBeInTheDocument()
+      expect(screen.getByText('Maestro Notifier')).toBeInTheDocument()
     })
     // Selected by the data contract the host already pins, so this spec proves
     // the harness works without yet depending on the row rework.
