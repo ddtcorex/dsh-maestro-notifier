@@ -29,7 +29,7 @@ describe('notifier RPC envelope', () => {
 
   it('never returns the bot token, only its presence', async () => {
     const { home } = deps()
-    const { set } = await import('../src/host/vendor/store.js')
+    const { set } = await import('../src/host/store.js')
     await set('notifier', { telegram: { botToken: '123:secret', chatId: '-100' } })
     const handler = createRpcHandler()
     const res: any = await handler('getConfig', {})
@@ -42,7 +42,7 @@ describe('notifier RPC envelope', () => {
     const handler = createRpcHandler()
     const res: any = await handler('saveConfig', { telegram: { chatId: '-100200' } })
     expect(res.ok).toBe(true)
-    const { get } = await import('../src/host/vendor/store.js')
+    const { get } = await import('../src/host/store.js')
     expect((await get('notifier') as any).telegram.chatId).toBe('-100200')
   })
 

@@ -6,7 +6,7 @@
  * usable success: clients read `res.value`, so it answers every field with
  * `undefined` and renders an empty form that saves nothing.
  */
-import { get, load, set } from './vendor/store.js'
+import { get, load, set } from './store.js'
 // Side effect: this module is the only writer of the `notifier` domain, so the
 // validator it imports is the one that must be registered when anything here
 // runs. Without it a bad telegram shape is accepted and stored.
