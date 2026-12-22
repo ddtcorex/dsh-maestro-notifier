@@ -98,7 +98,7 @@ export function NotifierSettings(props: { rpcCall: RpcCall }) {
           { 'data-notifier-status': '' },
           notice
             ? React.createElement('p', { 'data-notifier-notice': '', 'data-tone': notice.tone, role: 'status' }, notice.text)
-            : React.createElement('span', null, 'Telegram target for digests and PIN notices.'),
+            : React.createElement('span', null, 'Telegram target for startup notices and digests.'),
         ),
       ),
     ),
@@ -139,7 +139,7 @@ export function NotifierSettings(props: { rpcCall: RpcCall }) {
     Field({
       id: 'notifier-chat-id',
       label: 'Chat id',
-      hint: 'The Telegram chat that receives digests and PIN notices.',
+      hint: 'The Telegram chat that receives startup notices and digests.',
       children: React.createElement('input', {
         id: 'notifier-chat-id',
         type: 'text',
