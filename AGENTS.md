@@ -18,8 +18,7 @@ either as new modules here or from third-party plugins calling
   Unknown provider ids resolve to `{ sent: false, reason: 'unknown-provider' }`;
   providers never throw so an optional notifier cannot break its caller.
 - **Transport only.** Message text is authored by consumer plugins — startup /
-  PIN-rotation / review digests stay byte-for-byte with the plugins that own
-  those domains. Never move domain copy into this package.
+  review digests stay byte-for-byte with the plugins that own those domains. Never move domain copy into this package.
 - **Consumers do not depend on this package at compile time.** They declare
   `maestroNotifier` structurally in their own type augmentation and list
   `'maestroNotifier'` in `inject`; install-time wiring is this package's own
