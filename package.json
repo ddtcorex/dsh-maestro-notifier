@@ -12,7 +12,7 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": ">=0.3.0-0 <0.4.0-0"
+    "dsh": ">=0.3.0-0 <0.5.0-0"
   },
   "type": "module",
   "main": "./lib/index.js",
@@ -52,10 +52,10 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0"
+    "@deepseek-ai/cordis": "~4.2.0 || ~4.3.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/cordis": "4.3.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.0.0",
